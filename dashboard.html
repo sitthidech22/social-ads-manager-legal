@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Ads Manager AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:#075eeb;color:white;padding:22px}
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0}
+main{max-width:1000px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 10px #0000000c}
+h2{font-size:19px;color:#075eeb;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.metric{background:#eef4ff;padding:16px;border-radius:10px}
+.metric small{color:#667085}
+.metric h3{margin:9px 0;font-size:23px}
+select,button{padding:12px;border-radius:8px;border:1px solid #ddd;font-size:15px}
+button{background:#075eeb;color:white;border:0;cursor:pointer}
+button:disabled{opacity:.6}
+.status{color:#b7791f;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #eee;text-align:left}
+footer{text-align:center;color:#777;padding:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🚀 Social Ads Manager AI</h1>
+<p>ระบบวิเคราะห์และบริหารโฆษณา Meta ด้วย AI</p>
+</header>
+
+<main>
+<section class="card">
+<h2>📊 ภาพรวมระบบ</h2>
+<p class="status" id="status">● รอเชื่อมต่อ Backend</p>
+<p>ระบบเตรียมรองรับบัญชีโฆษณา 2 บัญชี</p>
+<button onclick="checkBackend()">ตรวจสอบระบบ</button>
+</section>
+
+<section class="card">
+<h2>💼 บัญชีโฆษณา</h2>
+<div class="grid">
+<div class="metric">
+<strong>บัญชีที่ 1</strong>
+<p>Social Ads Manager V5 - Meta</p>
+<small>รอรับข้อมูลจาก Meta API</small>
+</div>
+<div class="metric">
+<strong>บัญชีที่ 2</strong>
+<p>คน ไกลบ้าน</p>
+<small>รอรับข้อมูลจาก Meta API</small>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>📈 ผลการโฆษณา</h2>
+<div class="grid">
+<div class="metric">
+<small>ยอดใช้จ่าย (THB)</small>
+<h3 id="spend">—</h3>
+</div>
+<div class="metric">
+<small>การแสดงผล</small>
+<h3 id="impressions">—</h3>
+</div>
+<div class="metric">
+<small>จำนวนคลิก</small>
+<h3 id="clicks">—</h3>
+</div>
+<div class="metric">
+<small>CTR</small>
+<h3 id="ctr">—</h3>
+</div>
+<div class="metric">
+<small>CPC</small>
+<h3 id="cpc">—</h3>
+</div>
+<div class="metric">
+<small>CPM</small>
+<h3 id="cpm">—</h3>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>⚖️ เปรียบเทียบ 2 บัญชี</h2>
+<table>
+<thead>
+<tr><th>รายการ</th><th>บัญชี 1</th><th>บัญชี 2</th></tr>
+</thead>
+<tbody>
+<tr><td>ค่าใช้จ่าย</td><td>—</td><td>—</td></tr>
+<tr><td>การแสดงผล</td><td>—</td><td>—</td></tr>
+<tr><td>CTR</td><td>—</td><td>—</td></tr>
+<tr><td>CPC</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>🤖 AI วิเคราะห์โฆษณา</h2>
+<p id="aiResult">รอเชื่อมต่อข้อมูลโฆษณา เพื่อให้ AI วิเคราะห์ประสิทธิภาพและเสนอแนวทางปรับปรุง</p>
+<button onclick="analyze()">วิเคราะห์โฆษณา</button>
+</section>
+
+<section class="card">
+<h2>🔐 ความปลอดภัย</h2>
+<p>Access Token จะจัดเก็บใน Backend เท่านั้น</p>
+<p>ไม่มีการฝัง API Key หรือ Access Token ในหน้าเว็บไซต์</p>
+</section>
+</main>
+
+<footer>Social Ads Manager AI © 2026</footer>
+
+<script>
+const API_URL = "/api";
+
+async function checkBackend(){
+ const status=document.getElementById("status");
+ status.textContent="กำลังตรวจสอบ...";
+ try{
+  const res=await fetch(API_URL+"/health");
+  if(!res.ok) throw new Error("Backend unavailable");
+  status.textContent="● Backend เชื่อมต่อแล้ว";
+ }catch(e){
+  status.textContent="● ยังไม่ได้เชื่อมต่อ Backend";
+ }
+}
+
+async function analyze(){
+ const result=document.getElementById("aiResult");
+ result.textContent="ระบบรอ Backend และข้อมูล Ads Insights จาก Meta API";
+}
+</script>
+</body>
+</html>
